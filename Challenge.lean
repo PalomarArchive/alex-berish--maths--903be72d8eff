@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.Algebra.Group.Nat.Defs
 public import Mathlib.Data.Nat.Factorial.Basic
 public import Mathlib.Data.Set.Insert
 
