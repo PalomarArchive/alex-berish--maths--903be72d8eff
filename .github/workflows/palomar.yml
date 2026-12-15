@@ -1,0 +1,25 @@
+name: Brocard Palomar full preflight
+
+# Use Actions → Re-run all jobs to repeat this push's exact commit.
+"on":
+  push:
+    branches: [codex/brocard-palomar-435]
+
+permissions:
+  contents: read
+
+jobs:
+  palomar-preflight:
+    if: >-
+      github.repository == 'alex-berish/maths' &&
+      github.ref == 'refs/heads/codex/brocard-palomar-435' &&
+      github.event.deleted == false
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e54accd4d2753bddebc7a485cad6f6ca73ec6df5
+    with:
+      repository: ${{ github.repository }}
+      commit: ${{ github.sha }}
+      pipeline_commit: e54accd4d2753bddebc7a485cad6f6ca73ec6df5
+      request_id: brocard43501
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"comparator_config_path":"comparator.json","authorization_relationship":"I am a responsible author or maintainer"}'

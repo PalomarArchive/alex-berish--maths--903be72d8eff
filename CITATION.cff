@@ -1,0 +1,44 @@
+cff-version: 1.2.0
+message: "Please cite this software when using the signed Lean proof."
+title: "Brocard–Ramanujan: the factorials one less than a square (Erdős 398)"
+type: software
+authors:
+  - family-names: Berish
+    given-names: Alex
+    affiliation: Azerite Labs
+    orcid: "https://orcid.org/0009-0000-5039-8668"
+    email: "alex@azerite.ai"
+version: "1.0.0-lean435"
+date-released: 2026-12-15
+repository-code: "https://github.com/alex-berish/maths"
+url: "https://github.com/alex-berish/maths/tree/codex/brocard-palomar-435"
+license: Apache-2.0
+keywords:
+  - "Brocard's problem"
+  - "Erdős 398"
+  - Lean
+  - "Diophantine equations"
+references:
+  - type: software
+    title: "A Lean 4 proof of the Brocard–Ramanujan problem (Erdős 398)"
+    authors:
+      - family-names: Berish
+        given-names: Alex
+        orcid: "https://orcid.org/0009-0000-5039-8668"
+    year: 2026
+    doi: "10.5281/zenodo.25234335"
+  - type: unpublished
+    title: "A Proof of the Brocard–Ramanujan Conjecture from a Dihedral Height Estimate"
+    authors:
+      - family-names: Berish
+        given-names: Alex
+        orcid: "https://orcid.org/0009-0000-5039-8668"
+    year: 2026
+    doi: "10.5281/zenodo.25230146"
+  - type: software
+    title: "OpenAI mathematical formalizations"
+    authors:
+      - name: "OpenAI"
+    repository-code: "https://github.com/openai/math"
+    commit: "d8a83e95f2784780115951f4e26343f0de305676"
+    year: 2026

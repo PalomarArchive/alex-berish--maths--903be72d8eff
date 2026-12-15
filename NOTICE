@@ -1,0 +1,18 @@
+Brocard–Ramanujan: the factorials one less than a square
+Alex Berish, Azerite Labs (2026)
+ORCID 0009-0000-5039-8668
+https://github.com/alex-berish/maths/tree/codex/brocard-palomar-435
+
+This Lean 4.35.0 port is based on the Lean 4.34.1 formalization archived
+under https://doi.org/10.5281/zenodo.25234335. The original proof and
+support code are distributed under the Apache License, Version 2.0.
+See LICENSE.
+
+The OAI/ directory contains source files from OpenAI's mathematical
+formalizations, distributed under their own notices and licence.
+Source: https://github.com/openai/math/tree/d8a83e95f2784780115951f4e26343f0de305676/lean
+The full list is in upstream-files.txt. See OAI/LICENSE. Files adapted to
+Lean 4.35.0 are marked in source; see port-435.patch for the changes.
+
+The separate dihedral preprint (https://doi.org/10.5281/zenodo.25230146)
+is not included in this software release. Its licence is unchanged.

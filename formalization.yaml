@@ -1,0 +1,152 @@
+version: "v0.4"
+project:
+  name: "Brocard–Ramanujan: the factorials one less than a square (Erdős 398)"
+  description: >-
+    For nonnegative integers n and m, the equation n! + 1 = m² holds exactly
+    for (4,5), (5,11) and (7,71). In particular, the possible indices are
+    precisely 4, 5 and 7. Applying a cyclic height estimate to (m+1)/2 and
+    −(m−1)/2 exchanges the roles of two consecutive factors. A period-twelve
+    weight bounds the loss at small prime powers and gives n < 49152.
+    Modular certificates exclude every other index below this cutoff.
+  authors:
+    - name: "Alex Berish"
+      orcid: "0009-0000-5039-8668"
+  responsible_maintainers:
+    - "Alex Berish"
+  license: "Apache-2.0"
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11B65", "11D61"]
+sources:
+  - title: "A Lean 4 proof of the Brocard–Ramanujan problem (Erdős 398)"
+    type: other
+    authors: ["Alex Berish"]
+    relationship: formalizes
+    id: "doi:10.5281/zenodo.25234335"
+    location: "https://doi.org/10.5281/zenodo.25234335"
+    date: "2026-12-15"
+    license: "Apache-2.0"
+    note: >-
+      The archived software (v1.0.0) and accompanying Derivation.md present the
+      signed cyclic argument and the same two theorems. This is a Lean
+      4.35.0 port of that substantive Lean 4.34.1 proof, not an independent
+      second proof of the archived result. The source commit is pinned
+      under related_formalizations.
+  - title: "A Proof of the Brocard–Ramanujan Conjecture from a Dihedral Height Estimate"
+    type: paper
+    authors: ["Alex Berish"]
+    relationship: background
+    id: "doi:10.5281/zenodo.25230146"
+    location: "https://doi.org/10.5281/zenodo.25230146"
+    date: "2026-12-15"
+    license: "CC-BY-4.0"
+    note: >-
+      Earlier treatment of the same equation using two consecutive factors
+      and weighted prime powers. The signed proof bypasses the dihedral
+      inequality assumed in that paper's Lean supplement.
+  - title: "Beal’s conjecture and primes of order three"
+    type: paper
+    authors: ["OpenAI"]
+    relationship: other
+    date: "2026-12-14"
+    location: "https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Beals-conjecture-and-primes-of-order-three-December-14-2026/paper.pdf"
+    note: >-
+      Mathematical source of the cyclic comparison used here. The input
+      is the comparison machinery, not the conclusion of Beal's conjecture.
+  - title: "Erdős problem 398: Brocard’s problem"
+    type: other
+    relationship: background
+    location: "https://www.erdosproblems.com/398"
+    note: "Problem reference, consulted 2026-12-15. The formal statement is identified separately below."
+related_formalizations:
+  - id: "https://github.com/alex-berish/maths/tree/0e0f23c6a772f68363a1fffc1942779c53d31ef4/brocard-ramanujan"
+    relationship: adapts
+    note: >-
+      Original signed proof, 2026-12-15, archived at doi:10.5281/zenodo.25234335.
+      The port includes the eight Brocard proof modules and Solution.lean,
+      unchanged from the original, with Lean 4.35.0 compatibility changes
+      to the vendored upstream development documented in port-435.patch.
+  - id: "https://github.com/openai/math/tree/d8a83e95f2784780115951f4e26343f0de305676/lean/OAI/NumberTheory/Beal"
+    relationship: builds-on
+    note: >-
+      OpenAI, 2026-12-14. Uses Spectral.inequality, Cyclic.global_of_spectral,
+      Cyclic.localBridge and auxiliary estimates. The project includes the
+      required transitive source modules; upstream-files.txt lists them.
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/91804c04e56b45f7b1a8c398737b9df77a3118d8/FormalConjectures/ErdosProblems/398.lean"
+    relationship: other
+    note: >-
+      Google DeepMind Formal Conjectures, consulted 2026-12-15.
+      Erdos398.erdos_398 supplies the index statement only. No proof
+      is imported from the problem file.
+  - id: "https://doi.org/10.5281/zenodo.25230146"
+    relationship: other
+    note: >-
+      The 2026-12-15 dihedral supplement assumes inequality (1), uses
+      native evaluation and has cutoff 10000000. This is not a port of
+      that supplement.
+  - id: "https://github.com/StevenHrovat/abc-consequences-lean/blob/035e0a3b2833e1aa86d45d617278e4f1032af6dc/Challenge.lean"
+    relationship: independent
+    note: >-
+      Steven Hrovat, consulted 2026-12-15. The variant
+      erdos_398.variants.of_abc concerns finiteness assuming abc,
+      not the exact solution set. It is not an input to this proof.
+status:
+  scope: >-
+    Both declarations quantify over natural numbers including zero.
+    Brocard.indices gives the index set and Brocard.pairs gives the
+    ordered solution pairs in both directions. Negative square roots
+    are outside the statement. The solution includes the spectral proof
+    and uses kernel reduction for the modular certificates. The counts
+    below exclude the two intentional statement stubs in Challenge.lean,
+    which Solution.lean does not import.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: agent
+      models: ["OpenAI Codex (model revision not recorded)"]
+      framework: "Codex"
+      tool_setup: >-
+        Codex helped develop the signed mathematical argument, wrote the
+        Lean proof modules and Node.js certificate generator, prepared
+        documentation, ran local checks and adapted upstream Lean sources
+        for the new toolchain.
+      prompting_notes: >-
+        The requested target was the full classification in Erdős 398,
+        matching the formal index statement without native evaluation.
+  notes: >-
+    Automation contributed to the mathematics and formalization, not
+    just editing. Lean and mathlib provide the proof environment.
+    The certificate generator is not trusted by the proof.
+fidelity:
+  divergences: >-
+    The port retains both natural-number theorems and the signed cyclic
+    argument of the software archive. The pair theorem specifies the
+    nonnegative square roots in addition to the index set in Erdős 398.
+    No proof of the earlier preprint's dihedral inequality is claimed.
+review:
+  status: "self-assessed"
+  notes: >-
+    The original Lean 4.34.1 development had a local dependency replay
+    of 119015 declarations from an empty environment using Lean's own
+    kernel. This describes the archived version, not a verification
+    result for this port or an independent kernel check. No external
+    peer review or registry acceptance is claimed.
+alignment:
+  namespace: "Brocard"
+  statements:
+    - source: "Erdos398.erdos_398"
+      lean: "Brocard.indices"
+      module: "Solution"
+      status: "ported"
+      note: "The set of natural indices with a square successor to n! is {4,5,7}."
+    - source: "Brocard.pairs in doi:10.5281/zenodo.25234335"
+      lean: "Brocard.pairs"
+      module: "Solution"
+      status: "ported"
+      note: "The three ordered pairs characterize all nonnegative solutions."
+acknowledgements: >-
+  Lean and mathlib; OpenAI for the spectral and cyclic comparisons in
+  its Beal development; Google DeepMind Formal Conjectures for the
+  statement of Erdős 398.
